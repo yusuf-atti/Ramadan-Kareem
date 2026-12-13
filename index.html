@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يا مال العز · مدرسة نورة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1b4332;
+    --secondary: #2d6a4f;
+    --accent: #d4a373;
+    --light: #f8f9fa;
+    --text: #1f2937;
+    --card-bg: #ffffff;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+  }
+  body {
+    background-color: #f3f6f4;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+    border-bottom: 5px solid var(--accent);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.35rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  header h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+  }
+  header p {
+    font-size: 1.15rem;
+    opacity: 0.95;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1.2rem;
+  }
+  .progress-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 1.8rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+    border-right: 6px solid var(--accent);
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .progress-header h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+  }
+  .progress-percent {
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--secondary);
+  }
+  .progress-bar-bg {
+    background: #e5e7eb;
+    height: 16px;
+    border-radius: 50px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: linear-gradient(90deg, var(--secondary), var(--accent));
+    height: 100%;
+    width: 0%;
+    border-radius: 50px;
+    transition: width 0.5s ease;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 1.6rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-top: 4px solid var(--secondary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+  .card h3 {
+    color: var(--primary);
+    font-size: 1.25rem;
+    margin-bottom: 0.7rem;
+  }
+  .card p {
+    color: #4b5563;
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+  }
+  .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: center;
+  }
+  .btn:hover {
+    background: var(--secondary);
+  }
+  .btn.completed {
+    background: #10b981;
+  }
+  .pledge-section {
+    background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid #e5e7eb;
+    margin-bottom: 2rem;
+  }
+  .pledge-section h2 {
+    color: var(--primary);
+    margin-bottom: 0.8rem;
+  }
+  .input-group {
+    display: flex;
+    gap: 0.7rem;
+    max-width: 500px;
+    margin: 1.2rem auto;
+    flex-wrap: wrap;
+  }
+  .input-group input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.8rem 1rem;
+    border: 2px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+  }
+  .input-group input:focus {
+    border-color: var(--secondary);
+  }
+  .input-group button {
+    padding: 0.8rem 1.8rem;
+    background: var(--accent);
+    color: #1b4332;
+    font-weight: 900;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .certificate {
+    display: none;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: #fefae0;
+    border: 2px dashed var(--accent);
+    border-radius: 12px;
+    color: var(--primary);
+  }
+  footer {
+    text-align: center;
+    padding: 1.8rem;
+    background: var(--primary);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.9rem;
+    margin-top: 3rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">مبادرة وطنية وتربوية · ابتدائية نورة بمحافظة صبيا</div>
+  <h1>يا مال العز · مدرسة نورة</h1>
+  <p>منصة تفاعلية لتعزيز قيم الانتماء الوطني، والاعتزاز بالهوية السعودية، والتميز التعليمي في بيئة مدرسية ملهمة.</p>
+</header>
+
+<div class="container">
+  <div class="progress-card">
+    <div class="progress-header">
+      <h2>مؤشر إنجاز محطات المبادرة</h2>
+      <span class="progress-percent" id="progressText">0%</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div>
+        <h3>1. ركن الهوية والانتماء</h3>
+        <p>استعراض رموز الوطن، وقيم الولاء والاعتزاز بتاريخ المملكة العربية السعودية ومنجزاتها التنموية.</p>
+      </div>
+      <button class="btn" onclick="toggleStep(this)">إتمام المحطة الأولى</button>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>2. بصمة طالبة متميزة</h3>
+        <p>تفعيل المشاركات الإبداعية والأنشطة اللاصفية التي تنمي مهارات القيادة والمسؤولية لدى الطالبات.</p>
+      </div>
+      <button class="btn" onclick="toggleStep(this)">إتمام المحطة الثانية</button>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>3. شراكة الأسرة والمجتمع</h3>
+        <p>تعزيز التواصل الفعّال بين المدرسة وأولياء الأمور لدعم مسيرة التميز الدراسي والسلوكي.</p>
+      </div>
+      <button class="btn" onclick="toggleStep(this)">إتمام المحطة الثالثة</button>
+    </div>
+  </div>
+
+  <div class="pledge-section">
+    <h2>ميثاق العز والتميز</h2>
+    <p>اكتبي اسمكِ لتسجيل مشاركتكِ في مبادرة «يا مال العز» بمدرسة نورة:</p>
+    <div class="input-group">
+      <input type="text" id="participantName" placeholder="الاسم الثلاثي للطالبة أو المعلمة...">
+      <button onclick="generateBadge()">توثيق المشاركة</button>
+    </div>
+    <div class="certificate" id="certificateBox"></div>
+  </div>
+</div>
+
+<footer>
+  جميع الحقوق محفوظة · مبادرة يا مال العز · ابتدائية نورة بمحافظة صبيا
+</footer>
+
+<script>
+  function toggleStep(btn) {
+    btn.classList.toggle('completed');
+    if (btn.classList.contains('completed')) {
+      btn.textContent = 'تم الإنجاز بنجاح ✓';
+    } else {
+      const cards = Array.from(document.querySelectorAll('.card .btn'));
+      const idx = cards.indexOf(btn) + 1;
+      const names = ['الأولى', 'الثانية', 'الثالثة'];
+      btn.textContent = 'إتمام المحطة ' + names[idx - 1];
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = document.querySelectorAll('.card .btn').length;
+    const completed = document.querySelectorAll('.card .btn.completed').length;
+    const percent = Math.round((completed / total) * 100);
+    document.getElementById('progressText').textContent = percent + '%';
+    document.getElementById('progressFill').style.width = percent + '%';
+  }
+
+  function generateBadge() {
+    const nameInput = document.getElementById('participantName').value.trim();
+    const box = document.getElementById('certificateBox');
+    if (!nameInput) {
+      alert('يرجى إدخال الاسم أولاً لتوثيق المشاركة.');
+      return;
+    }
+    box.style.display = 'block';
+    box.innerHTML = `
+      <h3>شهادة مشاركة وتقدير</h3>
+      <p>تتقدم إدارة <strong>ابتدائية نورة بمحافظة صبيا</strong> بالشكر والتقدير للمتميزة:</p>
+      <p style="font-size: 1.3rem; font-weight: 900; margin: 0.5rem 0;">${nameInput}</p>
+      <p>نظير تفاعلها الإيجابي ومشاركتها الفاعلة في مبادرة <strong>«يا مال العز»</strong>.</p>
+    `;
+  }
+</script>
+
+</body>
+</html>
